@@ -75,6 +75,11 @@ jobs:
         cmake --build . -j $(sysctl -n hw.logicalcpu)
         echo "::endgroup::"
 
+    - name: "#16231"
+      run: |
+        cd build
+        ./openttd -D 127.0.0.1:3991 -x -b doesnotexist
+
     - name: Test
       run: |
         cd build
