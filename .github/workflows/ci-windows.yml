@@ -68,6 +68,12 @@ jobs:
         cmake --build .
         echo "::endgroup::"
 
+    - name: "#16231"
+      shell: bash
+      run: |
+        cd build
+        ./openttd -D 127.0.0.1:3991 -x -b doesnotexist
+
     - name: Test
       shell: bash
       run: |
